@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-night: var(--night);
+  --color-slate-deep: var(--slate-deep);
+  --color-amber-glow: var(--amber-glow);
+  --color-neon: var(--neon);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-stamp: var(--stamp);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --night: #0b132b;
+  --slate-deep: #1c2541;
+  --amber-glow: #f4b942;
+  --neon: #6fffe9;
+  --paper: #efe3c4;
+  --paper-ink: #2a2118;
+  --stamp: #c4382f;
+
+  --background: #0b132b;
+  --foreground: #e8eef7;
+  --card: #1c2541;
+  --card-foreground: #e8eef7;
+  --popover: #1c2541;
+  --popover-foreground: #e8eef7;
+  --primary: #f4b942;
+  --primary-foreground: #0b132b;
+  --secondary: #3a506b;
+  --secondary-foreground: #e8eef7;
+  --muted: #253256;
+  --muted-foreground: #9fb0cc;
+  --accent: #6fffe9;
+  --accent-foreground: #0b132b;
+  --destructive: #e5484d;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #f4b942;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+  }
+}
+
+@keyframes door-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.door-available {
+  box-shadow: 0 0 0 1px rgb(244 185 66 / 0.8);
+}
+
+/* Glow lives on a pseudo-element and animates opacity only, so it stays on the compositor instead of repainting every frame. */
+.door-available::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 28px 3px rgb(244 185 66 / 0.5);
+  animation: door-pulse 2.2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-available::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.paper-texture {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgb(120 90 40 / 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 40%);
+  background-size: 6px 6px, 100% 100%;
+}
