@@ -23,6 +23,7 @@ export function DevPanel({
   onMockDay,
   onReset,
 }: DevPanelProps) {
+  return null
   return (
     <footer className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6">
       <div className="flex flex-col items-center gap-4 border-t border-white/10 pt-6">
